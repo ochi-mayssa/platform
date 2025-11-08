@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}IoT Devices{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>IoT Devices</h1>
+    
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2>Device List</h2>
+        </div>
+        <div class="card-body">
+            {% if iot_devices %}
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Device Type</th>
+                            <th>Status</th>
+                            <th>Last Connection</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for device in iot_devices %}
+                            <tr>
+                                <td>{{ device.name }}</td>
+                                <td>{{ device.device_type }}</td>
+                                <td>{{ device.get_status_display }}</td>
+                                <td>{{ device.last_connection }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No IoT devices available.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <a href="{% url 'industrial_automation:index' %}" class="btn btn-secondary mt-3">Back to Industrial Automation</a>
+</div>
+{% endblock %}

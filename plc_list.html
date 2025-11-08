@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}PLC Programs{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>PLC Programs</h1>
+    
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2>PLC List</h2>
+        </div>
+        <div class="card-body">
+            {% if plcs %}
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Model</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for plc in plcs %}
+                            <tr>
+                                <td>{{ plc.name }}</td>
+                                <td>{{ plc.model }}</td>
+                                <td>{{ plc.location }}</td>
+                                <td>{{ plc.get_status_display }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No PLC programs available.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <a href="{% url 'industrial_automation:index' %}" class="btn btn-secondary mt-3">Back to Industrial Automation</a>
+</div>
+{% endblock %}

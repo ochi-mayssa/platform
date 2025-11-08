@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Social Accounts{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Social Media Accounts</h1>
+    
+    <div class="card mt-4">
+        <div class="card-header">
+            <h2>Account List</h2>
+        </div>
+        <div class="card-body">
+            {% if accounts %}
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Platform</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for account in accounts %}
+                            <tr>
+                                <td>{{ account.username }}</td>
+                                <td>{{ account.platform.name }}</td>
+                                <td>{{ account.email }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No accounts available.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <a href="{% url 'social_media:index' %}" class="btn btn-secondary mt-3">Back to Social Media</a>
+</div>
+{% endblock %}

@@ -1,0 +1,488 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pricing Plans - Platform Project{% endblock %}
+
+{% block extra_css %}
+<style>
+    .pricing-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    
+    .pricing-title {
+        margin-bottom: 50px;
+        text-align: center;
+    }
+    
+    .pricing-title h1 {
+        margin-bottom: 15px;
+        color: #2c3e50;
+    }
+    
+    .pricing-title p {
+        color: #7f8c8d;
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .pricing-plans {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+    
+    .pricing-plan {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 40px 30px;
+        width: 100%;
+        max-width: 350px;
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .pricing-plan:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .pricing-plan.popular {
+        border: 2px solid #4a69bd;
+        transform: scale(1.05);
+    }
+    
+    .pricing-plan.popular:hover {
+        transform: scale(1.05) translateY(-10px);
+    }
+    
+    .popular-badge {
+        position: absolute;
+        top: 20px;
+        right: -35px;
+        background-color: #4a69bd;
+        color: white;
+        padding: 5px 40px;
+        font-size: 0.8rem;
+        transform: rotate(45deg);
+    }
+    
+    .plan-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #2c3e50;
+    }
+    
+    .plan-price {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #4a69bd;
+    }
+    
+    .plan-price .currency {
+        font-size: 1.5rem;
+        vertical-align: super;
+    }
+    
+    .plan-price .period {
+        font-size: 1rem;
+        color: #7f8c8d;
+        font-weight: normal;
+    }
+    
+    .plan-features {
+        list-style-type: none;
+        padding: 0;
+        margin: 0 0 30px;
+    }
+    
+    .plan-features li {
+        padding: 10px 0;
+        border-bottom: 1px solid #f1f1f1;
+        color: #7f8c8d;
+    }
+    
+    .plan-features li:last-child {
+        border-bottom: none;
+    }
+    
+    .plan-features li.included {
+        color: #2c3e50;
+    }
+    
+    .plan-features li.included:before {
+        content: "✓";
+        color: #1dd1a1;
+        margin-right: 10px;
+        font-weight: bold;
+    }
+    
+    .plan-features li.excluded {
+        color: #a5b1c2;
+        text-decoration: line-through;
+    }
+    
+    .plan-features li.excluded:before {
+        content: "✕";
+        color: #ff6b6b;
+        margin-right: 10px;
+        font-weight: bold;
+    }
+    
+    .plan-button {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border-radius: 50px;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    
+    .plan-button.primary {
+        background-color: #4a69bd;
+        color: white;
+        border: 2px solid #4a69bd;
+    }
+    
+    .plan-button.primary:hover {
+        background-color: #1e3799;
+        border-color: #1e3799;
+    }
+    
+    .plan-button.secondary {
+        background-color: transparent;
+        color: #4a69bd;
+        border: 2px solid #4a69bd;
+    }
+    
+    .plan-button.secondary:hover {
+        background-color: #f5f6fa;
+    }
+    
+    .plan-button.tertiary {
+        background-color: transparent;
+        color: #7f8c8d;
+        border: 2px solid #f1f1f1;
+    }
+    
+    .plan-button.tertiary:hover {
+        background-color: #f5f6fa;
+        color: #2c3e50;
+        border-color: #e1e1e1;
+    }
+    
+    .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 50px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        padding: 15px 20px;
+        text-align: left;
+        border-bottom: 1px solid #f1f1f1;
+    }
+    
+    .comparison-table th {
+        background-color: #4a69bd;
+        color: white;
+        font-weight: 600;
+    }
+    
+    .comparison-table tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .comparison-table tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    
+    .comparison-table td:first-child {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    
+    .comparison-check {
+        color: #1dd1a1;
+        font-size: 1.2rem;
+    }
+    
+    .comparison-cross {
+        color: #ff6b6b;
+        font-size: 1.2rem;
+    }
+    
+    .faq-section {
+        margin-top: 80px;
+    }
+    
+    .faq-title {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .faq-item {
+        margin-bottom: 20px;
+        border: 1px solid #f1f1f1;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    
+    .faq-question {
+        padding: 20px;
+        background-color: #f9f9f9;
+        font-weight: 600;
+        color: #2c3e50;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .faq-question:after {
+        content: "+";
+        font-size: 1.5rem;
+        color: #4a69bd;
+    }
+    
+    .faq-question.active:after {
+        content: "-";
+    }
+    
+    .faq-answer {
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        background-color: white;
+    }
+    
+    .faq-answer.active {
+        padding: 20px;
+        max-height: 500px;
+    }
+    
+    @media (max-width: 768px) {
+        .pricing-plans {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .pricing-plan {
+            max-width: 100%;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-plan.popular {
+            transform: none;
+            order: -1;
+        }
+        
+        .pricing-plan.popular:hover {
+            transform: translateY(-10px);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="pricing-container">
+    <div class="pricing-title">
+        <h1>Choose Your Plan</h1>
+        <p>Select the perfect plan for your needs. All plans include access to our platform with different levels of features and support.</p>
+    </div>
+    
+    <div class="pricing-plans">
+        <!-- Free Plan -->
+        <div class="pricing-plan">
+            <div class="plan-name">Free</div>
+            <div class="plan-price">
+                <span class="currency">$</span>0
+                <span class="period">/month</span>
+            </div>
+            <ul class="plan-features">
+                <li class="included">Basic website structure management</li>
+                <li class="included">Limited security incident tracking</li>
+                <li class="included">Basic social media integration</li>
+                <li class="excluded">Industrial automation features</li>
+                <li class="excluded">Advanced security features</li>
+                <li class="excluded">Priority support</li>
+            </ul>
+            <a href="#" class="plan-button tertiary" id="select-free-plan">Get Started</a>
+        </div>
+        
+        <!-- Standard Plan -->
+        <div class="pricing-plan popular">
+            <div class="popular-badge">Popular</div>
+            <div class="plan-name">Standard</div>
+            <div class="plan-price">
+                <span class="currency">$</span>5
+                <span class="period">/month</span>
+            </div>
+            <ul class="plan-features">
+                <li class="included">Advanced website structure management</li>
+                <li class="included">Complete security incident tracking</li>
+                <li class="included">Enhanced social media integration</li>
+                <li class="included">Basic industrial automation features</li>
+                <li class="excluded">Advanced security features</li>
+                <li class="included">Email support</li>
+            </ul>
+            <a href="#" class="plan-button primary" id="select-standard-plan">Select Plan</a>
+        </div>
+        
+        <!-- Premium Plan -->
+        <div class="pricing-plan">
+            <div class="plan-name">Premium</div>
+            <div class="plan-price">
+                <span class="currency">$</span>50
+                <span class="period">/month</span>
+            </div>
+            <ul class="plan-features">
+                <li class="included">Complete website structure management</li>
+                <li class="included">Advanced security incident tracking</li>
+                <li class="included">Complete social media integration</li>
+                <li class="included">Full industrial automation features</li>
+                <li class="included">Advanced security features</li>
+                <li class="included">24/7 priority support</li>
+            </ul>
+            <a href="#" class="plan-button secondary" id="select-premium-plan">Select Plan</a>
+        </div>
+    </div>
+    
+    <!-- Plan Comparison Table -->
+    <div class="table-responsive">
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Features</th>
+                    <th>Free</th>
+                    <th>Standard ($5)</th>
+                    <th>Premium ($50)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Website Structure Management</td>
+                    <td>Basic <span class="comparison-check">✓</span></td>
+                    <td>Advanced <span class="comparison-check">✓</span></td>
+                    <td>Complete <span class="comparison-check">✓</span></td>
+                </tr>
+                <tr>
+                    <td>Security Incident Tracking</td>
+                    <td>Limited <span class="comparison-check">✓</span></td>
+                    <td>Complete <span class="comparison-check">✓</span></td>
+                    <td>Advanced <span class="comparison-check">✓</span></td>
+                </tr>
+                <tr>
+                    <td>Social Media Integration</td>
+                    <td>Basic <span class="comparison-check">✓</span></td>
+                    <td>Enhanced <span class="comparison-check">✓</span></td>
+                    <td>Complete <span class="comparison-check">✓</span></td>
+                </tr>
+                <tr>
+                    <td>Industrial Automation</td>
+                    <td><span class="comparison-cross">✕</span></td>
+                    <td>Basic <span class="comparison-check">✓</span></td>
+                    <td>Full <span class="comparison-check">✓</span></td>
+                </tr>
+                <tr>
+                    <td>Advanced Security Features</td>
+                    <td><span class="comparison-cross">✕</span></td>
+                    <td><span class="comparison-cross">✕</span></td>
+                    <td><span class="comparison-check">✓</span></td>
+                </tr>
+                <tr>
+                    <td>Support</td>
+                    <td>Community</td>
+                    <td>Email</td>
+                    <td>24/7 Priority</td>
+                </tr>
+                <tr>
+                    <td>Custom Branding</td>
+                    <td><span class="comparison-cross">✕</span></td>
+                    <td><span class="comparison-check">✓</span></td>
+                    <td><span class="comparison-check">✓</span></td>
+                </tr>
+                <tr>
+                    <td>API Access</td>
+                    <td><span class="comparison-cross">✕</span></td>
+                    <td>Limited</td>
+                    <td>Full</td>
+                </tr>
+                <tr>
+                    <td>Data Export</td>
+                    <td>CSV</td>
+                    <td>CSV, Excel</td>
+                    <td>CSV, Excel, API</td>
+                </tr>
+                <tr>
+                    <td>User Accounts</td>
+                    <td>1</td>
+                    <td>5</td>
+                    <td>Unlimited</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- FAQ Section -->
+    <div class="faq-section">
+        <div class="faq-title">
+            <h2>Frequently Asked Questions</h2>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">How do I upgrade or downgrade my plan?</div>
+            <div class="faq-answer">
+                <p>You can upgrade or downgrade your plan at any time from your account settings. Changes to your plan will take effect at the start of your next billing cycle.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">Is there a free trial for paid plans?</div>
+            <div class="faq-answer">
+                <p>Yes, we offer a 14-day free trial for both our Standard and Premium plans. No credit card is required to start your trial.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">Can I cancel my subscription at any time?</div>
+            <div class="faq-answer">
+                <p>Yes, you can cancel your subscription at any time. Your plan will remain active until the end of your current billing cycle.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">What payment methods do you accept?</div>
+            <div class="faq-answer">
+                <p>We accept all major credit cards, PayPal, and bank transfers for annual plans.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">Do you offer discounts for annual billing?</div>
+            <div class="faq-answer">
+                <p>Yes, you can save 20% by choosing annual billing for any of our paid plans.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/pricing.js' %}"></script>
+{% endblock %}

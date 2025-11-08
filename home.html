@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Platform - Integrated Solutions{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <img src="{% static 'images/home/hero-bg.svg' %}" alt="" class="hero-bg">
+    <div class="hero-content">
+        <h1 class="fade-in">Integrated Platform Solutions</h1>
+        <p class="fade-in">A comprehensive platform combining website structure management, industrial automation, security incident tracking, and social media integration.</p>
+        <div class="fade-in">
+            <a href="#features" class="btn-primary">Explore Features</a>
+            <a href="/website/" class="btn-secondary">Get Started</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="features">
+    <div class="section-title">
+        <h2 class="fade-in">Our Platform Features</h2>
+        <p class="fade-in">Discover the powerful tools and capabilities our platform offers to streamline your operations.</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card fade-in">
+            <img src="{% static 'images/home/website-icon.svg' %}" alt="Website Structure" class="feature-icon">
+            <h3>Website Structure</h3>
+            <p>Manage your website architecture with our intuitive site structure tools. Create, organize, and optimize your web presence.</p>
+            <a href="/website/">Learn More →</a>
+        </div>
+        <div class="feature-card fade-in">
+            <img src="{% static 'images/home/automation-icon.svg' %}" alt="Industrial Automation" class="feature-icon">
+            <h3>Industrial Automation</h3>
+            <p>Streamline your industrial processes with advanced automation tools. Monitor, control, and optimize your operations.</p>
+            <a href="/automation/">Learn More →</a>
+        </div>
+        <div class="feature-card fade-in">
+            <img src="{% static 'images/home/security-icon.svg' %}" alt="Security Management" class="feature-icon">
+            <h3>Security Management</h3>
+            <p>Track and manage security incidents with our comprehensive security tools. Ensure your systems remain protected.</p>
+            <a href="/security/incidents/">Learn More →</a>
+        </div>
+        <div class="feature-card fade-in">
+            <img src="{% static 'images/home/social-icon.svg' %}" alt="Social Media" class="feature-icon">
+            <h3>Social Media Integration</h3>
+            <p>Connect and engage with your audience through integrated social media tools. Analyze and optimize your social presence.</p>
+            <a href="/social/">Learn More →</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about">
+    <div class="about-container">
+        <div class="about-content">
+            <h2 class="fade-in">About Our Platform</h2>
+            <p class="fade-in">Our integrated platform brings together essential tools for modern businesses. We combine website management, industrial automation, security tracking, and social media in one seamless interface.</p>
+            <p class="fade-in">Designed with user experience in mind, our platform helps organizations streamline operations, improve security, and enhance their digital presence.</p>
+            <a href="#features" class="btn-primary fade-in">Explore Features</a>
+        </div>
+        <div class="about-image fade-in">
+            <svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
+                <rect width="500" height="400" fill="#f5f6fa" rx="10" />
+                <circle cx="250" cy="200" r="150" fill="#4a69bd" opacity="0.1" />
+                <g transform="translate(150, 100)">
+                    <!-- Abstract platform visualization -->
+                    <rect x="0" y="0" width="200" height="200" rx="10" fill="#4a69bd" opacity="0.2" />
+                    <rect x="20" y="20" width="160" height="40" rx="5" fill="#4a69bd" />
+                    <rect x="20" y="80" width="70" height="40" rx="5" fill="#ff6b6b" />
+                    <rect x="110" y="80" width="70" height="40" rx="5" fill="#1dd1a1" />
+                    <rect x="20" y="140" width="70" height="40" rx="5" fill="#feca57" />
+                    <rect x="110" y="140" width="70" height="40" rx="5" fill="#1e3799" />
+                    
+                    <!-- Connection lines -->
+                    <line x1="100" y1="40" x2="100" y2="80" stroke="#4a69bd" stroke-width="2" />
+                    <line x1="55" y1="120" x2="55" y2="140" stroke="#4a69bd" stroke-width="2" />
+                    <line x1="145" y1="120" x2="145" y2="140" stroke="#4a69bd" stroke-width="2" />
+                    <line x1="55" y1="80" x2="55" y2="60" stroke="#4a69bd" stroke-width="2" />
+                    <line x1="145" y1="80" x2="145" y2="60" stroke="#4a69bd" stroke-width="2" />
+                </g>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta">
+    <div class="cta-container">
+        <h2 class="fade-in">Ready to Get Started?</h2>
+        <p class="fade-in">Join our platform today and discover how our integrated solutions can transform your business.</p>
+        <a href="/website/" class="btn-primary fade-in">Get Started Now</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

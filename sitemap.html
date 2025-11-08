@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sitemap - Platform Project{% endblock %}
+
+{% block extra_css %}
+<style>
+    .sitemap-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    
+    .sitemap-title {
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .sitemap-section {
+        margin-bottom: 40px;
+    }
+    
+    .sitemap-section h3 {
+        color: #4a69bd;
+        border-bottom: 2px solid #4a69bd;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .sitemap-list {
+        list-style-type: none;
+        padding-left: 0;
+    }
+    
+    .sitemap-list li {
+        margin-bottom: 10px;
+    }
+    
+    .sitemap-list li a {
+        color: #2c3e50;
+        text-decoration: none;
+        transition: color 0.3s;
+        display: block;
+        padding: 8px 15px;
+        border-radius: 5px;
+    }
+    
+    .sitemap-list li a:hover {
+        color: #4a69bd;
+        background-color: #f5f6fa;
+    }
+    
+    .sitemap-sublist {
+        list-style-type: none;
+        padding-left: 30px;
+        margin-top: 10px;
+    }
+    
+    .sitemap-visual {
+        background-color: #f5f6fa;
+        border-radius: 10px;
+        padding: 30px;
+        margin-bottom: 40px;
+    }
+    
+    .sitemap-node {
+        border: 2px solid #4a69bd;
+        border-radius: 5px;
+        padding: 10px 15px;
+        margin: 5px;
+        display: inline-block;
+        background-color: white;
+    }
+    
+    .sitemap-node.main {
+        background-color: #4a69bd;
+        color: white;
+    }
+    
+    .sitemap-node a {
+        color: inherit;
+        text-decoration: none;
+    }
+    
+    .sitemap-connections {
+        display: flex;
+        justify-content: center;
+        margin: 20px 0;
+    }
+    
+    .sitemap-branch {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0 15px;
+    }
+    
+    .sitemap-branch-title {
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #4a69bd;
+    }
+    
+    .sitemap-branch-items {
+        display: flex;
+        flex-direction: column;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="sitemap-container">
+    <div class="sitemap-title">
+        <h1>Website Sitemap</h1>
+        <p>A complete overview of our platform's structure and navigation</p>
+        <div class="mt-3">
+            <a href="/website/sitemap-analyzer/" class="btn btn-primary">Analyze Sitemap</a>
+        </div>
+    </div>
+    
+    <div class="sitemap-visual">
+        <div class="text-center">
+            <div class="sitemap-node main"><a href="{% url 'home' %}">Home</a></div>
+        </div>
+        
+        <div class="sitemap-connections">
+            <div class="sitemap-branch">
+                <div class="sitemap-branch-title">Website Structure</div>
+                <div class="sitemap-branch-items">
+                    <div class="sitemap-node"><a href="{% url 'website_structure:index' %}">Dashboard</a></div>
+                </div>
+            </div>
+            
+            <div class="sitemap-branch">
+                <div class="sitemap-branch-title">Industrial Automation</div>
+                <div class="sitemap-branch-items">
+                    <div class="sitemap-node"><a href="{% url 'industrial_automation:index' %}">Dashboard</a></div>
+                </div>
+            </div>
+            
+            <div class="sitemap-branch">
+                <div class="sitemap-branch-title">Social Media</div>
+                <div class="sitemap-branch-items">
+                    <div class="sitemap-node"><a href="{% url 'social_media:index' %}">Dashboard</a></div>
+                </div>
+            </div>
+            
+            <div class="sitemap-branch">
+                <div class="sitemap-branch-title">Security</div>
+                <div class="sitemap-branch-items">
+                    <div class="sitemap-node"><a href="{% url 'security:index' %}">Dashboard</a></div>
+                    <div class="sitemap-node"><a href="{% url 'security:incident_list' %}">Incidents</a></div>
+                </div>
+            </div>
+            
+            <div class="sitemap-branch">
+                <div class="sitemap-branch-title">Platform</div>
+                <div class="sitemap-branch-items">
+                    <div class="sitemap-node"><a href="{% url 'sitemap' %}">Sitemap</a></div>
+                    <div class="sitemap-node"><a href="{% url 'pricing' %}">Pricing</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sitemap-section">
+        <h3>Main Navigation</h3>
+        <ul class="sitemap-list">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'website_structure:index' %}">Website Structure</a></li>
+            <li><a href="{% url 'industrial_automation:index' %}">Industrial Automation</a></li>
+            <li><a href="{% url 'social_media:index' %}">Social Media</a></li>
+            <li><a href="{% url 'security:index' %}">Security</a></li>
+            <li><a href="{% url 'sitemap' %}">Sitemap</a></li>
+            <li><a href="{% url 'pricing' %}">Pricing Plans</a></li>
+        </ul>
+    </div>
+    
+    <div class="sitemap-section">
+        <h3>Website Structure</h3>
+        <ul class="sitemap-list">
+            <li><a href="{% url 'website_structure:index' %}">Dashboard</a></li>
+            <li><a href="{% url 'website_structure:sitemap_analyzer' %}">Sitemap Analyzer</a></li>
+        </ul>
+    </div>
+    
+    <div class="sitemap-section">
+        <h3>Industrial Automation</h3>
+        <ul class="sitemap-list">
+            <li><a href="{% url 'industrial_automation:index' %}">Dashboard</a></li>
+        </ul>
+    </div>
+    
+    <div class="sitemap-section">
+        <h3>Social Media</h3>
+        <ul class="sitemap-list">
+            <li><a href="{% url 'social_media:index' %}">Dashboard</a></li>
+        </ul>
+    </div>
+    
+    <div class="sitemap-section">
+        <h3>Security</h3>
+        <ul class="sitemap-list">
+            <li><a href="{% url 'security:index' %}">Dashboard</a></li>
+            <li><a href="{% url 'security:incident_list' %}">Security Incidents</a></li>
+        </ul>
+    </div>
+    
+    <div class="sitemap-section">
+        <h3>Platform</h3>
+        <ul class="sitemap-list">
+            <li><a href="{% url 'sitemap' %}">Sitemap</a></li>
+            <li><a href="{% url 'pricing' %}">Pricing Plans</a></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
